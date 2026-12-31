@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyrus liu · 机器人硬件工程师作品集导航</title>
+<meta name="description" content="Cyrus liu 面向机器人硬件工程师岗位的公开作品导航：多视觉同步验收、板级 bring-up 案例库、示波器报告、MAVLink/CAN 链路巡检、无人机日志 AI 诊断。">
+<style>
+:root{--bg:#06080f;--panel:#0c1220;--panel2:#101a2e;--line:rgba(140,170,220,.16);--cyan:#5ff0ff;--blue:#7aa8ff;--violet:#a48bff;--mint:#42e6c4;--amber:#ffc857;--red:#ff7d9c;--text:#eef3fb;--dim:#93a4bd;--dim2:#63768f;--mono:"JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;--sans:ui-sans-serif,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.7}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 82% -5%,rgba(95,240,255,.12),transparent 60%),radial-gradient(760px 460px at -10% 18%,rgba(164,139,255,.12),transparent 60%),linear-gradient(180deg,#06080f,#080c16 55%,#06080f)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:96px 96px;mask-image:radial-gradient(70% 55% at 50% 30%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000 20%,transparent 80%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+header.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(6,8,15,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;font-weight:700}.brand i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);display:inline-block}.brand span{color:var(--dim2);font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--dim)}.links a:hover{color:var(--cyan)}
+.gh{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;color:#cfdef3;background:rgba(255,255,255,.02)}.gh:hover{border-color:rgba(95,240,255,.4);color:var(--cyan)}
+.hero{padding:86px 0 54px}.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:26px;height:1px;background:var(--cyan);display:inline-block}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.12;letter-spacing:-.035em;margin:0 0 22px;font-weight:800;max-width:1000px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#5ff0ff,#a48bff 60%,#7aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:#b8c8dd;font-size:17px;max-width:890px;line-height:1.9;margin:0 0 24px}.lede b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.chip{font-size:12px;border-radius:999px;padding:5px 12px;border:1px solid rgba(95,240,255,.28);color:#b6f7ff;background:rgba(95,240,255,.07)}.chip.v{border-color:rgba(164,139,255,.32);color:#d9ccff;background:rgba(164,139,255,.08)}.chip.g{border-color:rgba(66,230,196,.25);color:#aaf6e8;background:rgba(66,230,196,.06)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:700;border:1px solid transparent;transition:.2s}.btn-main{background:linear-gradient(90deg,#5ff0ff,#8ca8ff);color:#041018}.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(95,240,255,.22)}.btn-ghost{border-color:var(--line);color:#d3e0f2;background:rgba(255,255,255,.025)}.btn-ghost:hover{border-color:rgba(95,240,255,.4);color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:50px 0 0}.stat{border-top:1px solid var(--line);padding:15px 3px 0}.stat b{display:block;font-size:34px;line-height:1.1;font-family:var(--mono);letter-spacing:-.03em;color:var(--text)}.stat span{font-size:12px;color:var(--dim)}
+section{padding:62px 0;border-top:1px solid var(--line)}.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}.sec-index{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.1em}.sec-title{font-size:clamp(25px,3vw,38px);letter-spacing:-.02em;margin:6px 0 0;line-height:1.25}.sec-title span{color:var(--dim2)}.sec-note{color:var(--dim);font-size:13.5px;max-width:640px;margin:0}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map-item{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:linear-gradient(140deg,rgba(14,24,43,.88),rgba(8,14,27,.72))}.map-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.map-item h3{margin:0 0 7px;font-size:17px;letter-spacing:-.01em}.badge{font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid var(--line);color:var(--dim)}.badge.hard{color:#b6f7ff;border-color:rgba(95,240,255,.3);background:rgba(95,240,255,.06)}.badge.soft{color:#cfc3ff;border-color:rgba(164,139,255,.28);background:rgba(164,139,255,.07)}
+.map-item p{margin:0 0 12px;color:var(--dim);font-size:13px}.map-item .src{display:flex;flex-wrap:wrap;gap:7px}.src a{font-family:var(--mono);font-size:11.5px;border-bottom:1px dashed rgba(95,240,255,.42);color:#9deaf5}.src a:hover{color:var(--cyan);border-bottom-style:solid}
+.proj-list{display:grid;gap:16px}.proj{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(10,17,32,.74)}.proj.new{border-color:rgba(95,240,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.18)}.proj-shot{min-height:100%;background:#0a1425;display:flex;align-items:stretch}.proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;min-height:260px;display:block}.proj-body{padding:25px 26px 23px}.proj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:11px}.ptag{font-family:var(--mono);font-size:11px;color:var(--dim2)}.new .ptag{color:var(--cyan)}.proj h3{margin:0 0 10px;font-size:23px;line-height:1.3;letter-spacing:-.015em}.proj p{color:#b5c5db;font-size:13.5px;margin:0 0 13px}.proj ul{padding-left:18px;margin:0 0 17px;color:#b5c5db;font-size:13px}.proj li{margin-bottom:4px}.proj-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tlink{font-family:var(--mono);font-size:12px;color:#9deaf5;border-bottom:1px solid rgba(95,240,255,.3);padding-bottom:1px}.tlink:hover{color:var(--cyan);border-color:var(--cyan)}.tlink.pri{color:#06131f;background:var(--cyan);border:0;border-radius:999px;padding:6px 12px;font-weight:700}.tlink.pri:hover{filter:brightness(1.08)}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:step}.step{border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;background:rgba(11,19,35,.7);position:relative}.step:before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);font-size:12px;color:var(--cyan);display:block;margin-bottom:10px}.step h3{margin:0 0 8px;font-size:16px}.step p{margin:0;color:var(--dim);font-size:13px}.step a{color:#9deaf5;border-bottom:1px dashed rgba(95,240,255,.35)}
+.boundary{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.note-box{border:1px solid var(--line);border-radius:18px;padding:21px 23px;background:rgba(10,17,31,.75)}.note-box h3{margin:0 0 10px;font-size:16px}.note-box p,.note-box li{color:var(--dim);font-size:13px}.note-box ul{padding-left:18px;margin:0}.note-box b{color:var(--text)}.warn-box{border-color:rgba(255,200,87,.25);background:rgba(255,200,87,.04)}.warn-box h3{color:#ffe1a3}
+footer{padding:26px 0 42px;color:var(--dim2);font-size:12px;border-top:1px solid var(--line)}.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.map-grid,.route,.boundary{grid-template-columns:1fr}.proj{grid-template-columns:1fr}.proj-shot img{max-height:310px}.stats{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media(max-width:540px){.wrap{width:calc(100% - 30px)}.hero{padding-top:55px}.proj-body{padding:20px 18px}.sec-head{margin-bottom:18px}}
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><i></i> CYRUS LIU <span>/ ROBOTICS HARDWARE</span></a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#map">岗位映射</a>
+      <a href="#projects">公开项目</a>
+      <a href="#route">3 分钟演示</a>
+      <a href="#boundary">边界说明</a>
+    </nav>
+    <a class="gh" href="https://github.com/lbcaiyy-1314" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <div class="kicker">ROBOTICS HARDWARE · MULTI-VISION · BRING-UP · ACCEPTANCE</div>
+    <h1>把机器人硬件，<br><em>从“点亮”做到“可验证”。</em></h1>
+    <p class="lede">面向 <b>机器人硬件工程师</b> 岗位的公开作品导航。围绕机器人硬件工程师 JD 的关键词——<b>多视觉同步、供电与时序、板级 bring-up、通信接口、测试报告</b>——把 5 个公开项目按能力逐条对齐。</p>
+    <div class="chips">
+      <span class="chip">多视觉 / 多传感器同步</span>
+      <span class="chip">电源轨纹波 · 上电时序</span>
+      <span class="chip v">板级 bring-up 案例库</span>
+      <span class="chip v">CAN / UART / MAVLink / DroneCAN</span>
+      <span class="chip g">示波器自动化报告</span>
+      <span class="chip g">证据链 · 可复现测试</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#map">看岗位能力映射 <span>↓</span></a>
+      <a class="btn btn-ghost" href="#projects">5 个公开项目 <span>→</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>05</b><span>公开项目仓库</span></div>
+      <div class="stat"><b>02</b><span>本次新增硬件方向项目</span></div>
+      <div class="stat"><b>06</b><span>核心岗位能力逐条映射</span></div>
+      <div class="stat"><b>3 min</b><span>面试演示路线</span></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head">
+      <div><div class="sec-index">01 / JD → EVIDENCE</div><h2 class="sec-title">岗位要什么，<span>就用公开作品回答什么</span></h2></div>
+      <p class="sec-note">对照岗位职责中的多视觉硬件集成、板级 bring-up、接口联调、测试记录/文档输出。标签仅表示“工具/方法可展示”，不代表真实量产或公司项目经验。</p>
+    </div>
+    <div class="map-grid">
+      <div class="map-item">
+        <div class="map-top"><h3>多视觉硬件集成：供电、布线、同步、整机联调</h3><span class="badge hard">核心</span></div>
+        <p>trigger / cam_left / cam_right / imu 事件对齐，输出 max / P95 / mean 偏斜与丢帧；5v0、3v3 电源轨纹波、欠压越界；5v0→3v3→cam_ready 上电时序检查；自包含 HTML 报告。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/vision-sync-validator" target="_blank" rel="noopener">vision-sync-validator ↗</a></div>
+      </div>
+      <div class="map-item">
+        <div class="map-top"><h3>板级 bring-up、故障分析、问题闭环</h3><span class="badge hard">核心</span></div>
+        <p>电源轨短路、MCU 不启动、UART 乱码、CAN 终端电阻、I2C 无 ACK、电源纹波/欠压等 6 类结构化案例：现象 → 测量数据 → 假设 → 验证 → 根因 → 修复 → 回归；带 bring-up 检查清单和可筛选 HTML 案例库。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/board-bringup-casebook" target="_blank" rel="noopener">board-bringup-casebook ↗</a></div>
+      </div>
+      <div class="map-item">
+        <div class="map-top"><h3>示波器 / 波形测量 / 电源纹波</h3><span class="badge soft">已有</span></div>
+        <p>SCPI / PyVISA 抓取示波器波形，自动计算电压、纹波、频率、占空比、上升/下降时间等指标，按 YAML 阈值给 PASS / WARN / FAIL，输出 HTML / Markdown / JSON 报告。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/scope-report" target="_blank" rel="noopener">scope-report ↗</a></div>
+      </div>
+      <div class="map-item">
+        <div class="map-top"><h3>CAN / CAN FD 链路、抓包、远程通信排查</h3><span class="badge soft">已有</span></div>
+        <p>MAVLink / CAN / DroneCAN 通信解析与链路巡检：实时或离线采集、YAML 阈值、PASS/WARN/FAIL 判定、自包含报告；支持 tlog、candump、串口/UDP/TCP、SocketCAN。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/mavlink-report" target="_blank" rel="noopener">mavlink-report ↗</a><a href="https://lbcaiyy-1314.github.io/mavlink-report/" target="_blank" rel="noopener">在线报告 ↗</a></div>
+      </div>
+      <div class="map-item">
+        <div class="map-top"><h3>UART / 设备日志解析与故障定位</h3><span class="badge soft">已有</span></div>
+        <p>UART 文本 + candump CAN 帧解析，保留原始行号；BM25 检索 24 个知识块，离线规则引擎 + BYOK LLM 诊断，输出可能根因、证据行号和下一步排查；严格校验 LLM 证据行号/引文。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/uav-log-ai-diagnoser" target="_blank" rel="noopener">uav-log-ai-diagnoser ↗</a></div>
+      </div>
+      <div class="map-item">
+        <div class="map-top"><h3>Python 自动化、测试报告、文档与工程化</h3><span class="badge soft">贯穿</span></div>
+        <p>新项目全部 Python 标准库实现，带 unittest、CLI、CI 和报告输出；已有项目含 pytest / GitHub Actions / 自包含 HTML 报告。数据全部为公开标准与合成/脱敏数据。</p>
+        <div class="src"><a href="https://github.com/lbcaiyy-1314/vision-sync-validator" target="_blank" rel="noopener">vision-sync-validator ↗</a><a href="https://github.com/lbcaiyy-1314/board-bringup-casebook" target="_blank" rel="noopener">board-bringup-casebook ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <div><div class="sec-index">02 / OPEN-SOURCE PROJECTS</div><h2 class="sec-title">5 个公开项目，<span>一条硬件调试证据链</span></h2></div>
+      <p class="sec-note">前两个为本次新增（硬件岗位定向），后三个为此前已公开项目；全部仓库均为 public。</p>
+    </div>
+    <div class="proj-list">
+      <article class="proj new">
+        <a class="proj-shot" href="https://github.com/lbcaiyy-1314/vision-sync-validator" target="_blank" rel="noopener"><img src="assets/vision-sync-preview.png" alt="vision-sync-validator 报告预览"></a>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="badge hard">NEW</span><span class="ptag">MULTI-VISION · SYNC · POWER SEQUENCE</span></div>
+          <h3>vision-sync-validator｜多视觉同步 / 传感器 / 电源时序验收</h3>
+          <p>把“画面同步、上电时序、供电纹波”做成可复现的硬件验收报告。输入 capture JSON，输出同步偏斜、丢帧、电源轨纹波/越界、上电时序检查与自包含 HTML。</p>
+          <ul>
+            <li>多路 trigger / cam_left / cam_right / imu 事件匹配、P95 偏斜与丢帧</li>
+            <li>5v0 / 3v3 纹波、欠压越界、上电顺序与总耗时</li>
+            <li>3 个合成场景（PASS / WARN / FAIL）、18 个 unittest、CLI + 报告</li>
+          </ul>
+          <div class="proj-links"><a class="tlink pri" href="https://github.com/lbcaiyy-1314/vision-sync-validator" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a class="tlink" href="https://lbcaiyy-1314.github.io/vision-sync-validator/" target="_blank" rel="noopener">在线示例报告 ↗</a></div>
+        </div>
+      </article>
+      <article class="proj new">
+        <a class="proj-shot" href="https://github.com/lbcaiyy-1314/board-bringup-casebook" target="_blank" rel="noopener"><img src="assets/casebook-preview.png" alt="board-bringup-casebook 案例库预览"></a>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="badge hard">NEW</span><span class="ptag">BRING-UP · HARDWARE DEBUG · EVIDENCE</span></div>
+          <h3>board-bringup-casebook｜板级 bring-up 与故障排查案例库</h3>
+          <p>面向硬件调试的脱敏结构化案例库：从现象、仪表测量数据，到假设/验证、根因、修复与回归；配套 bring-up 检查清单与可筛选的自包含 HTML 案例库。</p>
+          <ul>
+            <li>6 类常见板级故障：电源、MCU 启动、UART、CAN、I2C、纹波/欠压/温升</li>
+            <li>每条案例含工具、测量数据、判定、根因、修复与验证，可追溯到 JD 能力</li>
+            <li>全部为公开标准下的合成演示案例，明确标注、不含公司数据</li>
+          </ul>
+          <div class="proj-links"><a class="tlink pri" href="https://github.com/lbcaiyy-1314/board-bringup-casebook" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a class="tlink" href="https://lbcaiyy-1314.github.io/board-bringup-casebook/" target="_blank" rel="noopener">在线案例库 ↗</a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <a class="proj-shot" href="https://github.com/lbcaiyy-1314/scope-report" target="_blank" rel="noopener"><img src="assets/scope-report-preview.png" alt="scope-report 报告预览"></a>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="badge">已有</span><span class="ptag">OSCILLOSCOPE · WAVEFORM · REPORT</span></div>
+          <h3>scope-report｜示波器波形到硬件状态报告</h3>
+          <p>通过 SCPI / PyVISA 抓取示波器通道波形，自动测量电压、纹波、频率、占空比、边沿时间等，按 YAML 阈值判定 PASS/WARN/FAIL，输出自包含 HTML、Markdown 与 JSON。</p>
+          <ul><li>mock / CSV 驱动已验证；Rigol / Keysight 驱动协议测试通过，真机待验证</li><li>电源、PWM、波形验收记录自动化</li></ul>
+          <div class="proj-links"><a class="tlink pri" href="https://github.com/lbcaiyy-1314/scope-report" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <a class="proj-shot" href="https://github.com/lbcaiyy-1314/mavlink-report" target="_blank" rel="noopener"><img src="assets/mavlink-report-preview.png" alt="mavlink-report 报告预览"></a>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="badge">已有</span><span class="ptag">MAVLINK · CAN · DRONECAN · CI</span></div>
+          <h3>mavlink-report｜MAVLink / CAN / DroneCAN 链路巡检</h3>
+          <p>轻量级通信解析与巡检：MAVLink .tlog / 串口 / UDP / TCP + CAN / DroneCAN，YAML 阈值检查、PASS/WARN/FAIL、自包含 HTML 报告与 CI 质量门禁。</p>
+          <ul><li>在线报告：GitHub Pages 可直接打开</li><li>49 项 pytest、GitHub Actions、离线/实时数据源</li></ul>
+          <div class="proj-links"><a class="tlink pri" href="https://github.com/lbcaiyy-1314/mavlink-report" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a class="tlink" href="https://lbcaiyy-1314.github.io/mavlink-report/" target="_blank" rel="noopener">在线报告 ↗</a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <a class="proj-shot" href="https://github.com/lbcaiyy-1314/uav-log-ai-diagnoser" target="_blank" rel="noopener"><img src="assets/uav-log-preview.png" alt="uav-log-ai-diagnoser 页面预览"></a>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="badge">已有</span><span class="ptag">UART · CAN · RAG · BYOK LLM</span></div>
+          <h3>uav-log-ai-diagnoser｜无人机 / 设备日志 AI 诊断助手</h3>
+          <p>解析 UART 文本与 candump CAN 帧，保留原始行号；BM25 检索 24 个公开知识块，离线规则引擎 + 访问者自带 Key 的 LLM 诊断，输出可能根因、证据行号和下一步排查。</p>
+          <ul><li>证据行号/引文/引用服务端校验；LLM 失败回退离线规则</li><li>42 个 unittest、5 个合成场景离线 5/5、Streamlit 页面</li></ul>
+          <div class="proj-links"><a class="tlink pri" href="https://github.com/lbcaiyy-1314/uav-log-ai-diagnoser" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="route">
+    <div class="sec-head">
+      <div><div class="sec-index">03 / 3-MINUTE DEMO</div><h2 class="sec-title">面试现场，<span>3 分钟这样讲</span></h2></div>
+      <p class="sec-note">先讲岗位痛点，再给可验证证据；每一步都有公开链接或本地可运行命令。</p>
+    </div>
+    <div class="route">
+      <div class="step"><h3>多视觉验收：看一份 WARN 报告</h3><p>打开 <a href="https://lbcaiyy-1314.github.io/vision-sync-validator/" target="_blank" rel="noopener">vision-sync-validator 在线示例</a>：cam_left 偏斜 1.39 ms（WARN），3v3 纹波 100.2 mV（WARN），上电时序 370 ms（PASS）。说明阈值如何从“感觉正常”变成可复现判定。</p></div>
+      <div class="step"><h3>板级排障：讲一条完整闭环</h3><p>打开 <a href="https://lbcaiyy-1314.github.io/board-bringup-casebook/" target="_blank" rel="noopener">board-bringup-casebook 案例库</a>：以“上电无输出/3.3V 对地短路”为例，讲现象 → 万用表逐点测量 → 假设验证 → 根因 → 修复 → 回归确认。</p></div>
+      <div class="step"><h3>把现有作品接成链路</h3><p><a href="https://github.com/lbcaiyy-1314/mavlink-report" target="_blank" rel="noopener">mavlink-report</a> 管通信链路巡检；<a href="https://github.com/lbcaiyy-1314/scope-report" target="_blank" rel="noopener">scope-report</a> 管示波器波形报告；<a href="https://github.com/lbcaiyy-1314/uav-log-ai-diagnoser" target="_blank" rel="noopener">uav-log-ai-diagnoser</a> 管日志证据链诊断。</p></div>
+    </div>
+  </section>
+
+  <section id="boundary">
+    <div class="sec-head">
+      <div><div class="sec-index">04 / SCOPE &amp; HONESTY</div><h2 class="sec-title">能证明什么，<span>不能证明什么</span></h2></div>
+      <p class="sec-note">写清楚边界，比夸大更能建立信任；面试时主动说明，也能避免被追问时失分。</p>
+    </div>
+    <div class="boundary">
+      <div class="note-box">
+        <h3>这些公开项目能证明</h3>
+        <ul>
+          <li>我理解多视觉/传感器采集里 <b>同步偏斜、上电时序、电源纹波</b> 的验收点，并能把它们写成可复现工具</li>
+          <li>我熟悉 <b>示波器、逻辑分析仪、万用表</b> 在硬件调试中的使用场景与数据记录方式</li>
+          <li>我能把 <b>UART / CAN / CAN FD / I2C / SPI</b> 的接口现象整理成测试方法和报告</li>
+          <li>我有 <b>Python 自动化、测试与文档</b> 的工程习惯，能输出可读的测试报告</li>
+        </ul>
+      </div>
+      <div class="note-box warn-box">
+        <h3>目前仍需补的真实证据</h3>
+        <ul>
+          <li>以上新项目使用 <b>合成演示数据</b>，不能冒充真实设备测量</li>
+          <li>真实双目/鱼眼相机同步、真实示波器波形、真实电源板测试还需要实际台架验证</li>
+          <li>芯片选型、原理图/PCB 设计、BOM、EMC/温升/量产导入等尚未由公开仓库证明</li>
+          <li>不含任何公司代码、真实日志、客户数据或私有 IP</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>© 2026 Cyrus liu · 机器人硬件工程师方向作品集导航 · 公开标准 + 合成/脱敏数据</div>
+    <div><a href="https://github.com/lbcaiyy-1314" target="_blank" rel="noopener" style="color:#9deaf5">github.com/lbcaiyy-1314 ↗</a></div>
+  </div>
+</footer>
+</body>
+</html>
