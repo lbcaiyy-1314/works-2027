@@ -1436,6 +1436,13 @@ void main() {
 #privacy-sec .privacy-label{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
 #privacy-sec .privacy-value{color:var(--text)}
 @media(max-width:560px){#privacy-sec .privacy-row{grid-template-columns:1fr;gap:2px}}
+#privacy-sec .privacy-certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+#privacy-sec .cert-card{border:1px solid var(--line);border-radius:14px;padding:16px 16px 15px;background:linear-gradient(145deg,rgba(95,240,255,.08),rgba(155,140,255,.06) 60%,transparent)}
+#privacy-sec .cert-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+#privacy-sec .cert-badge{display:grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:11px;border:1px solid rgba(95,240,255,.38);background:rgba(95,240,255,.12);color:var(--cyan);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em}
+#privacy-sec .cert-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim-2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+#privacy-sec .cert-name{font-size:14px;line-height:1.55;font-weight:600;color:var(--text)}
+@media(max-width:560px){#privacy-sec .privacy-certs{grid-template-columns:1fr}}
 </style>
 <section id="privacy-sec" class="privacy-sec">
   <div class="privacy-wrap">
@@ -1452,7 +1459,7 @@ void main() {
 </section>
 <script>
 (function () {
-  var PAYLOAD = {"v":1,"kdf":"PBKDF2-SHA256","iterations":310000,"cipher":"AES-256-GCM","salt":"SIeqgikXDUg99EQ7tqYUBA==","iv":"ridBDG2j0NlV07aH","ciphertext":"qOBNkMSVsShBcKaa5tXc1q259dyy1Q/6z230H9jbekjEprFCo4ad4Tr4dcrd59iUntoIaTiGtRJNq/FL27tovhMTUqX5FALBvIPk7fbYeE+4V4Wi5tUvOxu8ifQdHFLaiDcMZgZxlPIyLg2CJPUNGow8QFzbKlCGICxBtIVMDAQ60C+AS8Efp3qA6/jnRlXOvzxbFVrovmJoXAWmgYZ22PN18FRC8APQQdNplOg6Z1QN59pZKicmuy5Ovoh3UDZ43Zj7Z+rsJhVD2lqiIyGM7Q+5BZrrPdibNb28J/5v1rusDPtIYRwSnWg2iaieSrH443Ac/poVFvAuVG3bmAAIRftwPemsN0GOR1NDNH5mZiz2qNpmwB3dMtfX3qPm/7eIppuvfVFfAZzEF3GNTrLhYHdJ2I665H9s/awgNEPPrYe01axcOZsml530XgjcPEJ/BjFHH4t57pFNB7FFK6PyQ0ay0Tp2cP6F95e/jDfpAgvxW81OpNnVWg2JS6TwatYJbbpZMj/dxZGH2aLoVIYavL9GMiJqmawC6k1oy4r5c/sZoDuT/9C+UcmUBpGxOV4GGN1a7ZclRW7jZ568jq8RAmwomGLMh47vOXdrK9ysLhV2YzTsYk6l7EidOGqKkh16l1l3Zhe5o8UpRU2chXS36do5SUfomOsU8bnmzz+rrNgtTQF3LIsjVw0ae6O0ETiUMbMlZKdk3Sn4dys3eIUoWlNIF2cCqTz/cmnu9rx7u4I5ym/v3elTPaZL4CCUb5uzIAjopilY+BJ2jlXSpGCAbOkujF7ND3ENfpnt2b/Nw77dF3ImuVgTBLNbB3zTvSM8ViGX+r9M/TzBRnkW3ep4svWaQPfunfI5iOlajO5Occ0Vp668FWoLxrNpMmimrNuocLY1uCFvuJeIJPsdvl8COvDaeeehp2XpnNwnFNrOdgXPhqXR3+oPgCFD238ElWvg63DsLUArz6oXBh/1Qq28+EQ="};
+  var PAYLOAD = {"v":1,"kdf":"PBKDF2-SHA256","iterations":310000,"cipher":"AES-256-GCM","salt":"nVyZwmWz5qp3AfLRz1zfKQ==","iv":"0632sCWxe3WlZQ/5","ciphertext":"ORdKmOQTDP78VQqoztYgNMMOO2+si1sy/jQWNiKHpIMflASTRhpgmcVjaum92WD26lkdULAwuz/qfogiuZMXUq3LDcZU9HMgfLtShGInCWizOM7pZMbyldWlRR3yz7ZOVkDP46JxsCKBpygwI2tx50glcCSFwSNfrFQppt/snzF8KzfEKsvFJcoFA9uWveFIXGXfhcJcL9v4rXJDTQixYjIqsAcJGZAbZCqtTxlZMH9UeiB90Q4UcDjukDMHIt5jLDuaLrL+qg7RYeIBXGH082s15rkuEznf7Bu9/ZZ+PtZJ2MxRYT9cDXmNESa/dgxu7e6NFWnQI5nI04nd9Y4zDZ1k1XPBcLjYdAhsQCypqkaUF0PJr4eaxiE9M+n9BiWmIMjvW3lyy5f0rzCgmIjgiDCkv7U9ZkhQf9fP/mSEZsT5sKS7ltFr71ZICT2UZg5GpNsokoXBD2cPLx+0emf1q/uKY5KqB9/rUP2Wa53zJtFrRa2dfkREIESOmEzeKQb8KjzIeizR8s2PdS5e5+tzf3rnK8UJmihz+/xC8cZlihv6RCYm5oj+4fGv70q3/pddcDqWXr5tDAGgFDHFl8O3xwDhwC1YFrb0gyjbwKi0ovJuioNzOjn0ldd1utBlwRf+qbQM/Ctaz6gWejv+v+yLXx8JQ03du8r+FZ3Q5FPutUONwRkK4iF8E+iG1/pyWVdhAHiV3Jfjr99vkXMAEUTTo9VyiP+Mn2kcjZC/a2yoCrQAzADyhl3CB61ayF7JF72WDs/zkMdgxS/dWXofPeAtfhqMl3ai/iT7JC7+EqWQsHci9U9W8OMIzTYo3N0EB7lZH82XhqciUtLb67HX38s8j6VOtbenw5l98r9n9qVu6SpE558rEjcmjnZXL+zwI779uje1TVYsxYz+WbunLoA3XGNjJxxry3YZN7evsp3a0G8jw/KlO9CL3X95LlVU8QgD/cU+VcUUdatO6Z+Z/S971dUQMMXppWV0DTU9XtjIKQqk2H8YsqATry0l3msUa2hvZ0XxZNcYLrXWYfPkVpqDYxWbevfsP4+JeNLgBNs7ZY+jJDfMKj5ZVddfB8/iWfj6Y+R2L+Xwj2KF0TDq+M9s6SNGZiIqKpr1Xx6ydBJEgKwQ/1GgxXhMZpQaX5Znlko5bjG03XpO6m2YB8h+BlvAloSEhtCgQAvWCR2003R0n+EN8QsWM0fBJ65jri4HeU1JS4TFUF5qF8/9V/eRBl8oysVEtSkrOw=="};
   var form = document.getElementById('privacy-form');
   var input = document.getElementById('privacy-password');
   var statusEl = document.getElementById('privacy-status');
@@ -1497,9 +1504,31 @@ void main() {
     });
     var h5 = document.createElement('h3');
     h5.style.marginTop = '22px';
-    h5.textContent = '证书';
+    h5.textContent = '证书 · ' + (data.certificates || []).length + ' 项';
     resultEl.appendChild(h5);
-    (data.certificates || []).forEach(function (c) { addRow(resultEl, '证书', c); });
+    var certGrid = document.createElement('div');
+    certGrid.className = 'privacy-certs';
+    (data.certificates || []).forEach(function (c) {
+      var card = document.createElement('div');
+      card.className = 'cert-card';
+      var top = document.createElement('div');
+      top.className = 'cert-top';
+      var badge = document.createElement('span');
+      badge.className = 'cert-badge';
+      badge.textContent = c.badge || '✓';
+      var tag = document.createElement('span');
+      tag.className = 'cert-tag';
+      tag.textContent = c.tag || '';
+      top.appendChild(badge);
+      top.appendChild(tag);
+      var name = document.createElement('div');
+      name.className = 'cert-name';
+      name.textContent = c.name || '';
+      card.appendChild(top);
+      card.appendChild(name);
+      certGrid.appendChild(card);
+    });
+    resultEl.appendChild(certGrid);
     resultEl.hidden = false;
   }
   async function decrypt(password) {
